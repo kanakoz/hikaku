@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>団体受験フロー比較：プロ検 vs 英検</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #E2E8F0;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="bg-slate-900 text-white py-12 px-4 shadow-lg">
+        <div class="max-w-5xl mx-auto text-center">
+            <h1 class="text-3xl md:text-5xl font-black mb-4 tracking-tight">団体受験運用ガイド</h1>
+            <p class="text-xl md:text-2xl text-slate-300 font-bold mb-6">プログラミング能力検定 vs 英検</p>
+            <p class="text-base md:text-lg text-slate-400 max-w-2xl mx-auto">
+                教室運営者必見。デジタル完結型の「プロ検」と、厳格な資産管理を要する「英検」。
+                二つの異なる団体受験フローを比較し、貴校の運用負荷とメリットを可視化します。
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="max-w-6xl mx-auto px-4 py-12 space-y-16">
+
+        <!-- Section 1: Strategic Overview (Radar Chart) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white rounded-2xl shadow-md p-8">
+            <div>
+                <h2 class="text-2xl font-bold text-slate-800 mb-4 border-l-4 border-sky-500 pl-4">運用スタイルの違い</h2>
+                <p class="text-slate-600 mb-6 leading-relaxed">
+                    両検定の最大の違いは「モノ」の管理の有無にあります。プロ検はCBT（Computer Based Testing）により資材管理や郵送コストを排除し、スピード感を重視。
+                    対して英検はPBT（Paper Based Testing）による厳格な試験監督と物流管理が求められます。
+                    以下のチャートは、それぞれの運営特性を5つの軸で比較したものです。
+                </p>
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div class="bg-sky-50 p-4 rounded-lg border border-sky-100">
+                        <span class="block text-sky-600 font-bold text-lg mb-1">💻 プロ検</span>
+                        <p class="text-slate-600">デジタル完結・高効率</p>
+                    </div>
+                    <div class="bg-amber-50 p-4 rounded-lg border border-amber-100">
+                        <span class="block text-amber-600 font-bold text-lg mb-1">📝 英検</span>
+                        <p class="text-slate-600">厳格管理・伝統的権威</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-center items-center bg-slate-50 rounded-xl p-4">
+                <div class="chart-container">
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Detailed Flow Comparison (Timeline) -->
+        <section>
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">実施フローズームアップ</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">
+                    申し込みから合格証の配布まで、各ステップでの具体的なアクションを比較します。
+                    左側が「プロ検」、右側が「英検」です。
+                </p>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Vertical Line -->
+                <div class="timeline-line hidden md:block"></div>
+
+                <!-- Step 1 -->
+                <div class="flex flex-col md:flex-row justify-between items-center mb-12 relative z-10">
+                    <div class="w-full md:w-[45%] bg-white p-6 rounded-xl shadow border-t-4 border-sky-400 mb-4 md:mb-0">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-sky-700">1. 計画・日程設定</h3>
+                            <span class="text-2xl">📅</span>
+                        </div>
+                        <p class="text-sm text-slate-600">期間内で<span class="font-bold text-sky-600">自由に設定可能</span>。教室の空き時間を有効活用。</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-slate-200 border-4 border-white flex items-center justify-center font-bold text-slate-500 my-2 md:my-0">1</div>
+                    <div class="w-full md:w-[45%] bg-white p-6 rounded-xl shadow border-t-4 border-amber-400">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-amber-700">1. 日程・会場決定</h3>
+                            <span class="text-2xl">🗓️</span>
+                        </div>
+                        <p class="text-sm text-slate-600">指定された<span class="font-bold text-amber-600">A〜F日程</span>から選択。準会場登録申請が必要。</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 & 3 -->
+                <div class="flex flex-col md:flex-row justify-between items-center mb-12 relative z-10">
+                    <div class="w-full md:w-[45%] bg-white p-6 rounded-xl shadow border-l-4 border-sky-400 mb-4 md:mb-0">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-800">2-3. 集金・登録</h3>
+                            <span class="text-2xl">💻</span>
+                        </div>
+                        <p class="text-sm text-slate-600">CSV一括登録対応。受験料の10%はそのまま会場運営費としてプール可能。</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-slate-200 border-4 border-white flex items-center justify-center font-bold text-slate-500 my-2 md:my-0">2</div>
+                    <div class="w-full md:w-[45%] bg-white p-6 rounded-xl shadow border-l-4 border-amber-400">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-800">2-3. 資材注文・申込</h3>
+                            <span class="text-2xl">📦</span>
+                        </div>
+                        <p class="text-sm text-slate-600">ポスター等の資材を取り寄せ。登録はポータルまたは郵送/FAX。</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 & 5 (Crucial Divergence) -->
+                <div class="flex flex-col md:flex-row justify-between items-center mb-12 relative z-10">
+                    <div class="w-full md:w-[45%] bg-sky-50 p-6 rounded-xl shadow border border-sky-200 mb-4 md:mb-0">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-sky-800">4-5. 決済＆準備 (DL)</h3>
+                            <span class="text-2xl">🖨️</span>
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            受験票はシステムから<span class="font-bold text-red-500">ダウンロードして印刷</span>。
+                            物理的な配送待ち時間ゼロ。
+                        </p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-slate-800 border-4 border-white flex items-center justify-center font-bold text-white my-2 md:my-0">!</div>
+                    <div class="w-full md:w-[45%] bg-amber-50 p-6 rounded-xl shadow border border-amber-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-amber-800">4-5. 決済＆保管 (物流)</h3>
+                            <span class="text-2xl">🔒</span>
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            問題冊子が郵送で到着。<span class="font-bold text-red-500">厳重保管</span>が必須義務。
+                            紛失リスク管理が重要。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 6 (Exam Day) -->
+                <div class="flex flex-col md:flex-row justify-between items-center mb-12 relative z-10">
+                    <div class="w-full md:w-[45%] bg-white p-6 rounded-xl shadow border-l-4 border-sky-400 mb-4 md:mb-0">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-800">6. 当日：PC受験</h3>
+                            <span class="text-2xl">🖱️</span>
+                        </div>
+                        <p class="text-sm text-slate-600">PC端末で実施。トラブル時はサポートチャット活用。</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-slate-200 border-4 border-white flex items-center justify-center font-bold text-slate-500 my-2 md:my-0">6</div>
+                    <div class="w-full md:w-[45%] bg-white p-6 rounded-xl shadow border-l-4 border-amber-400">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-800">6. 当日：筆記試験</h3>
+                            <span class="text-2xl">✏️</span>
+                        </div>
+                        <p class="text-sm text-slate-600">マークシート形式。厳格な試験監督配置が必要。</p>
+                    </div>
+                </div>
+
+                <!-- Step 7 (Post Exam) -->
+                <div class="flex flex-col md:flex-row justify-between items-center mb-12 relative z-10">
+                    <div class="w-full md:w-[45%] bg-white p-6 rounded-xl shadow border-l-4 border-sky-400 mb-4 md:mb-0">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-slate-800">7. 終了後処理</h3>
+                            <span class="text-2xl">✅</span>
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            データ自動送信のため<span class="font-bold text-sky-600">返送作業なし</span>。
+                            即座に業務終了。
+                        </p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-slate-200 border-4 border-white flex items-center justify-center font-bold text-slate-500 my-2 md:my-0">7</div>
+                    <div class="w-full md:w-[45%] bg-amber-50 p-6 rounded-xl shadow border border-amber-200">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-amber-800">7. 答案返送</h3>
+                            <span class="text-2xl">🚚</span>
+                        </div>
+                        <p class="text-sm text-slate-600">
+                            終了後、<span class="font-bold text-red-500">当日または翌日に速やかに返送</span>。
+                            遅延厳禁。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Workload Analysis (Bar Chart) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white rounded-2xl shadow-md p-8">
+            <div class="order-2 md:order-1 flex justify-center items-center bg-slate-50 rounded-xl p-4">
+                <div class="chart-container">
+                    <canvas id="workloadChart"></canvas>
+                </div>
+            </div>
+            <div class="order-1 md:order-2">
+                <h2 class="text-2xl font-bold text-slate-800 mb-4 border-l-4 border-amber-500 pl-4">運用負荷の分析</h2>
+                <p class="text-slate-600 mb-6 leading-relaxed">
+                    運営における「物理的タスク（配送受取、梱包、保管、返送）」と「デジタルタスク（登録、DL、印刷）」の割合を比較しました。
+                    英検は伝統的な試験の性質上、物流に関わる物理的タスクが多くを占めます。対してプロ検は印刷以外のほぼ全ての工程がデジタル化されており、物理的な拘束時間が圧倒的に短いのが特徴です。
+                </p>
+                <ul class="space-y-3">
+                    <li class="flex items-center text-slate-700">
+                        <span class="w-3 h-3 bg-sky-500 rounded-full mr-3"></span>
+                        プロ検：PC準備と受験票印刷が主な作業
+                    </li>
+                    <li class="flex items-center text-slate-700">
+                        <span class="w-3 h-3 bg-amber-500 rounded-full mr-3"></span>
+                        英検：資材受取・厳重保管・梱包返送が必須
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 4: Revenue & Outcome (Cards & Donut) -->
+        <section class="bg-slate-100 rounded-2xl p-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-8 text-center">成果と報酬モデル</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Pro Exam Revenue -->
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <h3 class="font-bold text-slate-700 mb-4">プロ検：会場運営費</h3>
+                    <div class="chart-container" style="height: 200px;">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                    <p class="mt-4 text-sm text-slate-600">
+                        受験料の<span class="font-bold text-sky-600">10%</span>が会場運営費として確約。
+                        明確な収益モデル。
+                    </p>
+                </div>
+
+                <!-- Eiken Margin -->
+                <div class="bg-white p-6 rounded-xl shadow-md flex flex-col justify-center items-center">
+                    <h3 class="font-bold text-slate-700 mb-4">英検：準会場差益</h3>
+                    <div class="text-5xl mb-4">⚖️</div>
+                    <p class="text-lg font-bold text-amber-600 mb-2">差額収益モデル</p>
+                    <p class="text-sm text-slate-600 text-center">
+                        本会場費より安い「準会場費」を設定。
+                        差額が実質的な手数料収入となる。
+                    </p>
+                </div>
+
+                <!-- Results Timing -->
+                <div class="bg-white p-6 rounded-xl shadow-md flex flex-col justify-center items-center">
+                    <h3 class="font-bold text-slate-700 mb-4">結果判明スピード</h3>
+                    <div class="w-full space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-sky-600 mb-1">
+                                <span>プロ検</span>
+                                <span>約3週間 (WEB)</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2.5">
+                                <div class="bg-sky-500 h-2.5 rounded-full" style="width: 40%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-amber-600 mb-1">
+                                <span>英検</span>
+                                <span>約4週間〜 (郵送)</span>
+                            </div>
+                            <div class="w-full bg-slate-200 rounded-full h-2.5">
+                                <div class="bg-amber-500 h-2.5 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-6 text-xs text-slate-500 text-center">
+                        ※英検は2次試験（面接）がある場合、最終合格までさらに時間を要します。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-slate-400 text-sm mt-12 mb-4">
+            <p>出典: プログラミング能力検定協会 / 日本英語検定協会 公式サイト (2025年時点調査)</p>
+            <p class="mt-2">※本インフォグラフィックは提供された比較資料に基づき作成されています。</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Common Label Wrapping Logic for Chart.js
+        function splitLabel(label) {
+            if (typeof label !== 'string' || label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + ' ' + words[i]).length <= 16) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // Radar Chart: Strategic Overview
+        const ctxRadar = document.getElementById('radarChart').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: ['デジタル化レベル', '日程の柔軟性', '物流負荷の低さ', '結果のスピード', '導入の簡易さ'].map(splitLabel),
+                datasets: [{
+                    label: 'プロ検 (CBT)',
+                    data: [5, 5, 5, 4, 4],
+                    fill: true,
+                    backgroundColor: 'rgba(14, 165, 233, 0.2)',
+                    borderColor: 'rgb(14, 165, 233)',
+                    pointBackgroundColor: 'rgb(14, 165, 233)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(14, 165, 233)'
+                }, {
+                    label: '英検 (PBT)',
+                    data: [1, 2, 1, 2, 2],
+                    fill: true,
+                    backgroundColor: 'rgba(217, 119, 6, 0.2)',
+                    borderColor: 'rgb(217, 119, 6)',
+                    pointBackgroundColor: 'rgb(217, 119, 6)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgb(217, 119, 6)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                elements: { line: { borderWidth: 3 } },
+                scales: {
+                    r: {
+                        angleLines: { display: true },
+                        suggestedMin: 0,
+                        suggestedMax: 5,
+                        ticks: { display: false }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) return label.join(' ');
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Bar Chart: Workload Analysis
+        const ctxWorkload = document.getElementById('workloadChart').getContext('2d');
+        new Chart(ctxWorkload, {
+            type: 'bar',
+            data: {
+                labels: ['事前準備・登録', '資材受取・保管', '試験実施', '事後処理・返送'].map(splitLabel),
+                datasets: [
+                    {
+                        label: 'プロ検 (デジタル負荷)',
+                        data: [4, 0, 3, 1], // High registration, no storage, standard exam, automated post
+                        backgroundColor: '#0EA5E9',
+                    },
+                    {
+                        label: '英検 (物理/管理負荷)',
+                        data: [3, 5, 4, 5], // Standard reg, heavy storage, strict exam, heavy shipping
+                        backgroundColor: '#D97706',
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: '作業負荷スコア (目安)' }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) return label.join(' ');
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Donut Chart: Revenue Model
+        const ctxRevenue = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctxRevenue, {
+            type: 'doughnut',
+            data: {
+                labels: ['協会納入分', '会場運営費 (収益)'],
+                datasets: [{
+                    data: [90, 10],
+                    backgroundColor: [
+                        '#E2E8F0',
+                        '#0EA5E9'
+                    ],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) return label.join(' ');
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
